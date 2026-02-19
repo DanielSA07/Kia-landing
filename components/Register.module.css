@@ -1,0 +1,67 @@
+.container {
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+  color: white;
+  animation: fadeIn 0.8s ease;
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  font-style: italic;
+  margin-bottom: 5px;
+  line-height: 1;
+}
+
+.subtitle {
+  font-size: 1rem;
+  margin-bottom: 30px;
+  font-weight: 300;
+  opacity: 0.9;
+}
+
+.form {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 6px;
+  border: none;
+  font-size: 16px;
+}
+
+.button {
+  background: #050505;
+  color: white;
+  padding: 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.button:hover { background: #1a1a1a; }
+
+.error { color: #ff6b6b; font-size: 14px; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 768px) {
+  .title { font-size: 3.5rem; }
+}

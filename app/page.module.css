@@ -1,0 +1,45 @@
+.main {
+  min-height: 100dvh; width: 100%; position: relative;
+  display: flex; flex-direction: column; background: #000; overflow: hidden;
+}
+
+.stadiumBg {
+  position: absolute; inset: 0; background: url('/stadium.jpg') center/cover;
+  opacity: 0.4; z-index: 1;
+}
+
+.overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.9));
+  z-index: 2;
+}
+
+.muteBtn {
+  position: fixed; top: 20px; right: 20px; z-index: 100;
+  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+  color: white; border-radius: 50%; width: 45px; height: 45px; cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.content { position: relative; z-index: 10; flex: 1; display: flex; justify-content: center; align-items: center; }
+
+.car { position: absolute; bottom: 5%; left: 2%; width: 35%; z-index: 5; pointer-events: none; transition: transform 0.2s ease-out; }
+.ball { position: absolute; bottom: 5%; right: 5%; width: 18%; z-index: 5; pointer-events: none; transition: transform 0.2s ease-out; }
+
+/* VAR Styles */
+.varBox { text-align: center; color: white; }
+.loader {
+  width: 50px; height: 50px; border: 4px solid rgba(255,255,255,0.2);
+  border-top-color: white; border-radius: 50%; animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.varText { font-style: italic; font-weight: 900; letter-spacing: 2px; }
+
+.footer { position: relative; z-index: 20; padding: 20px; display: flex; justify-content: center; }
+.footerLink { background: none; border: none; color: rgba(255,255,255,0.5); font-size: 10px; cursor: pointer; text-transform: uppercase; }
+
+@media (max-width: 768px) {
+  .car { width: 55%; opacity: 0.5; }
+  .ball { width: 25%; }
+}
