@@ -1,9 +1,9 @@
 .card {
-  background: #ffffff;
+  background: white;
   width: 100%;
   max-width: 400px;
   min-height: 480px;
-  padding: 45px 30px 30px;
+  padding: 60px 30px 30px; /* Más padding arriba para las barras */
   border-radius: 28px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
   display: flex;
@@ -11,32 +11,9 @@
   position: relative;
   overflow: hidden;
   border: 1px solid rgba(0,0,0,0.05);
-  overflow: hidden;
 }
 
-.card::after {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -60%;
-  width: 20%;
-  height: 200%;
-  background: linear-gradient(
-    to right, 
-    rgba(255, 255, 255, 0) 0%, 
-    rgba(255, 255, 255, 0.6) 50%, 
-    rgba(255, 255, 255, 0) 100%
-  );
-  transform: rotate(30deg);
-  animation: shimmer 6s infinite;
-}
-
-@keyframes shimmer {
-  0% { left: -60%; }
-  20% { left: 120%; }
-  100% { left: 120%; }
-}
-
+/* Contenedor de las dos barras arriba */
 .progressContainer {
   position: absolute;
   top: 0;
@@ -48,34 +25,50 @@
 
 .progressBar {
   height: 100%;
-  background: #050505;
-  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  background: #05141F;
+  transition: width 0.4s ease;
+}
+
+.timerContainer {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #eee;
+}
+
+.timerBar {
+  height: 100%;
+  transition: width 1s linear; /* Movimiento fluido del reloj */
 }
 
 .counter {
   display: block;
-  color: #999;
+  color: #C7C8CA;
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 1.5px;
-  margin-bottom: 15px;
+  margin-bottom: 10px;
   text-align: center;
   text-transform: uppercase;
+  font-family: var(--font-kia), sans-serif; 
 }
 
 .question {
-  color: #050505;
-  font-size: 1.5rem;
-  font-weight: 800;
+  color: #05141F;
+  font-size: 1.4rem;
+  font-weight: 900;
   text-align: center;
   line-height: 1.2;
-  margin-bottom: 30px;
+  margin-bottom: 25px;
+  font-family: var(--font-kia), sans-serif; 
 }
 
 .options {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   margin-top: auto;
 }
 
@@ -85,32 +78,27 @@
   border-radius: 14px;
   border: 1px solid #e5e5e5;
   background: #ffffff;
-  color: #333;
-  font-weight: 600;
+  color: #05141F;
+  font-weight: 700;
   font-size: 15px;
   cursor: pointer;
   transition: all 0.2s ease;
-  text-align: center;
-}
-
-.btn:hover:not(.active) {
-  background: #f9f9f9;
-  border-color: #d1d1d1;
-  transform: translateY(-1px);
+  font-family: var(--font-kia), sans-serif; 
 }
 
 .active {
-  background: #050505 !important;
+  background: #05141F !important;
   color: #ffffff !important;
-  border-color: #050505;
   transform: scale(0.97);
 }
 
-@media (max-width: 480px) {
-  .card {
-    max-width: 320px;
-    min-height: 420px;
-    padding: 35px 20px 20px;
-  }
-  .question { font-size: 1.2rem; }
+.difficulty {
+  display: block;
+  font-size: 10px;
+  font-weight: 900;
+  color: #C7C8CA;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  text-align: center;
+  font-family: var(--font-kia), sans-serif; 
 }

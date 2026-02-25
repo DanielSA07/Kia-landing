@@ -1,48 +1,77 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import styles from "./Quiz.module.css";
+import { QUESTION_BANK } from "../data/Questions";
 
-export const questions = [
-  { q: "¿Qué selección ha ganado más Mundiales?", opts: ["Alemania", "Brasil", "Italia", "Francia"], a: "Brasil" },
-  { q: "¿En qué país fue el primer Mundial (1930)?", opts: ["México", "Uruguay", "España", "Brasil"], a: "Uruguay" },
-  { q: "¿Máximo goleador en Mundiales?", opts: ["Pelé", "Klose", "Ronaldo", "Messi"], a: "Klose" },
-  { q: "¿Ganador de Sudáfrica 2010?", opts: ["Holanda", "España", "Alemania", "Argentina"], a: "España" },
-  { q: "¿Primer Mundial con VAR?", opts: ["Brasil 2014", "Rusia 2018", "Qatar 2022", "Sudáfrica 2010"], a: "Rusia 2018" }
-];
+const TIME_PER_QUESTION = 5;
 
-export default function Quiz({ onFinish, onSelect }: { onFinish: (ans: string[]) => void, onSelect: () => void }) {
+export default function Quiz({ onFinish, onSelect }: any) {
+  const [currentQuestions, setCurrentQuestions] = useState<any[]>([]);
   const [idx, setIdx] = useState(0);
   const [userAns, setUserAns] = useState<string[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
+  const [timeLeft, setTimeLeft] = useState(TIME_PER_QUESTION);
+  const startTime = useRef(Date.now());
+
+  useEffect(() => {
+    const shuffle = (array: any[]) => [...array].sort(() => Math.random() - 0.5);
+    const selectedBatch = [
+      ...shuffle(QUESTION_BANK.easy).slice(0, 2),
+      ...shuffle(QUESTION_BANK.medium).slice(0, 2),
+      ...shuffle(QUESTION_BANK.hard).slice(0, 1)
+    ];
+    setCurrentQuestions(selectedBatch);
+  }, []);
+
+  useEffect(() => {
+    if (selected || currentQuestions.length === 0) return;
+    if (timeLeft === 0) {
+      handleSelect("SIN RESPUESTA");
+      return;
+    }
+    const timer = setInterval(() => setTimeLeft((prev) => prev - 1), 1000);
+    return () => clearInterval(timer);
+  }, [timeLeft, selected, currentQuestions]);
 
   const handleSelect = (opt: string) => {
-    onSelect(); // Dispara sonido
+    if (selected) return;
+    onSelect();
     setSelected(opt);
+
     setTimeout(() => {
       const nextAns = [...userAns, opt];
-      if (idx < questions.length - 1) {
+      if (idx < currentQuestions.length - 1) {
         setUserAns(nextAns);
         setIdx(idx + 1);
         setSelected(null);
+        setTimeLeft(TIME_PER_QUESTION);
       } else {
-        onFinish(nextAns);
+        const totalTimeSeconds = Math.floor((Date.now() - startTime.current) / 1000);
+        const score = nextAns.reduce((acc, ans, i) => (ans === currentQuestions[i].a ? acc + 1 : acc), 0);
+        onFinish({ answers: nextAns, score, totalTime: totalTimeSeconds });
       }
-    }, 400);
+    }, 500);
   };
+
+  if (currentQuestions.length === 0) return null;
 
   return (
     <div className={styles.card}>
-      <div className={styles.progressBar} style={{width: `${((idx+1)/questions.length)*100}%`}} />
-      <span className={styles.counter}>PREGUNTA {idx+1} / {questions.length}</span>
-      <h2 className={styles.question}>{questions[idx].q}</h2>
+      <div className={styles.progressContainer}>
+        <div className={styles.progressBar} style={{width: `${((idx + 1) / 5) * 100}%`}} />
+      </div>
+      <div className={styles.timerContainer}>
+        <div className={styles.timerBar} style={{ 
+          width: `${(timeLeft / TIME_PER_QUESTION) * 100}%`, 
+          backgroundColor: timeLeft <= 2 ? "#ff4d4d" : "#050505" 
+        }} />
+      </div>
+      <span className={styles.counter}>Pregunta {idx + 1} / 5</span>
+      <h2 className={styles.question}>{currentQuestions[idx].q}</h2>
       <div className={styles.options}>
-        {questions[idx].opts.map(opt => (
-          <button 
-            key={opt}
-            className={`${styles.btn} ${selected === opt ? styles.active : ""}`}
-            onClick={() => handleSelect(opt)}
-            disabled={selected !== null}
-          >
+        {currentQuestions[idx].opts.map((opt: string) => (
+          <button key={opt} className={`${styles.btn} ${selected === opt ? styles.active : ""}`} 
+            onClick={() => handleSelect(opt)} disabled={selected !== null}>
             {opt}
           </button>
         ))}

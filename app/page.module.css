@@ -1,45 +1,165 @@
 .main {
-  min-height: 100dvh; width: 100%; position: relative;
-  display: flex; flex-direction: column; background: #000; overflow: hidden;
+  min-height: 100dvh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  overflow: hidden;
+  font-family: var(--font-kia), sans-serif;
 }
 
 .stadiumBg {
-  position: absolute; inset: 0; background: url('/stadium.jpg') center/cover;
-  opacity: 0.4; z-index: 1;
+  position: absolute;
+  inset: 0;
+  background: url('/bkg1.jpeg') center/cover no-repeat;
+  z-index: 1;
 }
 
 .overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.9));
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.9));
   z-index: 2;
 }
 
-.muteBtn {
-  position: fixed; top: 20px; right: 20px; z-index: 100;
-  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
-  color: white; border-radius: 50%; width: 45px; height: 45px; cursor: pointer;
-  backdrop-filter: blur(10px);
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.content { position: relative; z-index: 10; flex: 1; display: flex; justify-content: center; align-items: center; }
+.headerContainer {
+  max-width: 1400px;
+  margin: 0 auto;
+  max-height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-.car { position: absolute; bottom: 5%; left: 2%; width: 35%; z-index: 5; pointer-events: none; transition: transform 0.2s ease-out; }
-.ball { position: absolute; bottom: 5%; right: 5%; width: 18%; z-index: 5; pointer-events: none; transition: transform 0.2s ease-out; }
+.logo {
+  width: 15rem;
+}
 
-/* VAR Styles */
-.varBox { text-align: center; color: white; }
+.muteBtnHeader {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.content {
+  position: relative;
+  z-index: 30;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 20px 40px;
+}
+
+/* VAR STYLES ORIGINALES */
+.varBox {
+  text-align: center;
+  color: #C7C8CA;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .loader {
-  width: 50px; height: 50px; border: 4px solid rgba(255,255,255,0.2);
-  border-top-color: white; border-radius: 50%; animation: spin 1s linear infinite;
-  margin: 0 auto 20px;
+  width: 60px;
+  height: 60px;
+  border: 3px solid transparent;
+  border-top-color: #fff;
+  border-left-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+  margin-bottom: 25px;
 }
-@keyframes spin { to { transform: rotate(360deg); } }
-.varText { font-style: italic; font-weight: 900; letter-spacing: 2px; }
 
-.footer { position: relative; z-index: 20; padding: 20px; display: flex; justify-content: center; }
-.footerLink { background: none; border: none; color: rgba(255,255,255,0.5); font-size: 10px; cursor: pointer; text-transform: uppercase; }
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.varText {
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+  font-family: var(--font-kia), sans-serif;
+}
+
+.car {
+  position: absolute;
+  bottom: 5%;
+  left: -5%;
+  width: 40%;
+  z-index: 5;
+  pointer-events: none;
+  transition: transform 0.2s ease-out;
+}
+
+.ball {
+  position: absolute;
+  bottom: 8%;
+  right: 5%;
+  width: 15%;
+  z-index: 5;
+  pointer-events: none;
+  transition: transform 0.2s ease-out;
+}
+
+.footer {
+  position: relative;
+  z-index: 20;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.footerLink {
+  background: none;
+  border: none;
+  color: #C7C8CA;
+  font-size: 11px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
 
 @media (max-width: 768px) {
-  .car { width: 55%; opacity: 0.5; }
-  .ball { width: 25%; }
+  .stadiumBg {
+    background: url('/bgk1-mobile.jpeg') center/cover no-repeat;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .content {
+    align-items: flex-start;
+    padding-top: 80px;
+  }
+
+  .car {
+    width: 70%;
+    opacity: 0.3;
+    left: -10%;
+  }
 }
