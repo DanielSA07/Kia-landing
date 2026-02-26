@@ -6,7 +6,7 @@ export const getActivePhase = () => {
 
   // --- HACK PARA PRUEBAS ---
   // Cambia "null" por "MEMORY" o "PREDICTOR" para forzar la vista
-  const testPhase = "MEMORY"; 
+  const testPhase = "QUIZ"; 
   if (testPhase) return testPhase;
   // -------------------------
 
@@ -16,5 +16,5 @@ export const getActivePhase = () => {
     if (month === 6) return "PREDICTOR"; // Junio
   }
   
-  return "MEMORY"; // Fase por defecto
+  return "QUIZ"; // Fase por defecto
 };
