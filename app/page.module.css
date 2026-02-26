@@ -12,7 +12,7 @@
 .stadiumBg {
   position: absolute;
   inset: 0;
-  background: url('/bkg1.jpeg') center/cover no-repeat;
+  background: url('/bkg1.PNG') center/cover no-repeat;
   z-index: 1;
 }
 
@@ -42,10 +42,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 0 20px; /* Ajuste para que el logo no pegue a la orilla */
 }
 
 .logo {
   width: 15rem;
+  height: auto;
 }
 
 .muteBtnHeader {
@@ -69,6 +71,7 @@
   justify-content: center;
   align-items: center;
   padding: 100px 20px 40px;
+  width: 100%; /* Asegura que el contenido use el ancho disponible */
 }
 
 /* VAR STYLES ORIGINALES */
@@ -109,8 +112,8 @@
 .car {
   position: absolute;
   bottom: 5%;
-  left: -5%;
-  width: 40%;
+  left: -18%;
+  width: 70%;
   z-index: 5;
   pointer-events: none;
   transition: transform 0.2s ease-out;
@@ -118,9 +121,9 @@
 
 .ball {
   position: absolute;
-  bottom: 8%;
-  right: 5%;
-  width: 15%;
+  bottom: -9%;
+  right: -28%;
+  width: 100%;
   z-index: 5;
   pointer-events: none;
   transition: transform 0.2s ease-out;
@@ -143,23 +146,34 @@
   cursor: pointer;
 }
 
+/* AJUSTES RESPONSIVOS */
 @media (max-width: 768px) {
   .stadiumBg {
     background: url('/bgk1-mobile.jpeg') center/cover no-repeat;
   }
 
+  /* Ocultamos los decorativos como pediste */
+  .car, .ball {
+    display: none !important;
+  }
+
   .logo {
-    font-size: 1.5rem;
+    width: 10rem; /* Reducimos el tamaño del logo en móvil para que quepa mejor */
   }
 
   .content {
     align-items: flex-start;
-    padding-top: 80px;
+    padding: 90px 15px 20px; /* Ajuste de padding para pantallas pequeñas */
   }
 
-  .car {
-    width: 70%;
-    opacity: 0.3;
-    left: -10%;
+  .headerContainer {
+    padding: 10px 15px;
+  }
+}
+
+/* Ajuste fino para pantallas muy pequeñas */
+@media (max-width: 480px) {
+  .logo {
+    width: 8rem;
   }
 }

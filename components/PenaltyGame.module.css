@@ -1,0 +1,78 @@
+.container {
+  width: 100%;
+  max-width: 450px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.goalFrame {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  border: 4px solid #fff;
+  border-bottom: none;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.1), transparent);
+  margin: 20px 0;
+  overflow: hidden;
+}
+
+/* PORTERO */
+.keeper {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.5rem;
+  transition: all 0.3s ease-out;
+  z-index: 10;
+}
+
+.keeper.left { left: 20%; transform: translateX(0) rotate(-20deg); }
+.keeper.right { left: 80%; transform: translateX(-100%) rotate(20deg); }
+
+/* BALÓN */
+.ball {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  z-index: 5;
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.shoot_left { bottom: 150px; left: 15%; transform: scale(0.6); }
+.shoot_center { bottom: 160px; left: 50%; transform: scale(0.6); }
+.shoot_right { bottom: 150px; left: 85%; transform: scale(0.6); }
+
+/* ZONAS */
+.targetZones {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  z-index: 20;
+}
+
+.zone {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.zone:hover { background: rgba(255,255,255,0.05); }
+
+/* STATS */
+.headerGame { display: flex; justify-content: space-between; align-items: center; }
+.shotPending { color: rgba(255,255,255,0.2); margin: 0 2px; }
+.shotDone { color: #fff; text-shadow: 0 0 5px #fff; margin: 0 2px; }
+.msg { font-style: italic; font-weight: 900; text-transform: uppercase; color: #fff; }
+
+@media (max-width: 480px) {
+  .goalFrame { height: 160px; }
+  .keeper { font-size: 2rem; }
+}

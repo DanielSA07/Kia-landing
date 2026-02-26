@@ -4,7 +4,7 @@ import styles from "./page.module.css";
 import Register from "../components/Register";
 import Quiz from "../components/Quiz";
 import MemoryGame from "../components/MemoryGame";
-import Predictor from "../components/Predictor";
+import Predictor from "../components/PenaltyGame";
 import Result from "../components/Result";
 import QuizInstructions from "../components/QuizInstructions"; // <--- IMPORTACIÓN
 import { getActivePhase } from "../data/config";
@@ -104,6 +104,9 @@ export default function Page() {
           </div>
         )}
       </div>
+
+      <img ref={carRef} src="/auto.PNG" alt="Car" className={styles.car} />
+      <img ref={ballRef} src="/aficion.PNG" alt="Ball" className={styles.ball} />
 
       <footer className={styles.footer}>
         <button className={styles.footerLink}>Legales y Privacidad</button>
